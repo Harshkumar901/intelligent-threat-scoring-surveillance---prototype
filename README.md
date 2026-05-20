@@ -1,105 +1,137 @@
-
 # Intelligent Threat Scoring Surveillance System (ITSSS)
 
-## Abstract
-This project presents a prototype implementation of an intelligent, camera-based surveillance system intended for sensitive environments such as banks, offices, and restricted areas. The system demonstrates how multiple visual indicators can be combined using a rule-based risk scoring mechanism to assess threat levels and reduce false alarms. The work emphasizes system design, explainability, and human-in-the-loop decision making rather than production-level deployment.
+A modular, real-time AI-assisted surveillance prototype built using **Python**, **OpenCV**, **YOLOv8**, and **rule-based threat scoring** to detect suspicious activity from a live camera feed.
 
-
-## 1. Introduction
-Conventional surveillance systems primarily rely on basic motion detection techniques, which often result in frequent false alarms and lack contextual understanding of observed activities. There is a growing need for surveillance solutions that can assess the severity of a situation rather than generating binary alerts.
-
-This project explores a risk-scoring based surveillance approach in which multiple visual cues are evaluated over time to determine the level of threat. The current implementation represents a functional prototype developed for academic purposes.
-
-
-## 2. Problem Statement
-Traditional camera-based monitoring systems suffer from the following limitations:
-- High false alarm rates due to simple motion triggers
-- Lack of prioritization between normal and suspicious activities
-- Minimal support for operator decision-making
-
-The objective of this project is to address these issues by introducing a threat scoring mechanism that evaluates risk progressively instead of relying on single-frame decisions.
+> ⚠️ **Important Academic Disclaimer:**  
+> This project is developed strictly for **educational and research purposes**.  
+> It is a **prototype system** and is **not intended for production deployment**, autonomous law enforcement, or real-world safety-critical operations.
 
 ---
 
-## 3. Proposed Methodology
-The proposed system processes a live camera feed and performs the following steps:
-1. Captures video frames in real time
-2. Detects motion-based activity
-3. Extracts suspicious visual indicators using heuristic methods
-4. Computes a cumulative threat score based on weighted parameters
-5. Classifies the situation into LOW, MEDIUM, or HIGH alert levels
-6. Notifies the operator and demonstrates remote alert capability
+## 📌 Overview
 
-A human-in-the-loop design is maintained, ensuring that final authority and decision-making remain with a human operator.
+The **Intelligent Threat Scoring Surveillance System (ITSSS)** is a real-time surveillance prototype designed to analyze multiple visual indicators and estimate potential threat levels from a live camera stream.
 
+Instead of relying on a single motion trigger, the system combines multiple computer vision signals such as:
 
-## 4. Key Features (Prototype Scope)
-- Real-time video capture and processing
-- Motion-based activity detection
-- Rule-based weighted threat scoring
-- Multi-level alert classification
-- Console-based alert logging
-- Telegram-based remote alert notification (demonstration purpose)
-- Modular and extensible software architecture
+- Motion detection
+- Suspicious object presence
+- Human pose analysis
+- Hands-up gesture recognition
+- Prototype emotion analysis
+- Prototype face mask detection
 
+These indicators are processed using a **weighted rule-based scoring engine** to calculate an overall threat score and classify the environment into different alert levels.
 
-## 5. Prototype Nature and Limitations
-This repository contains a proof-of-concept implementation developed with the following considerations:
-- Focus on system logic and explainability
-- Avoidance of black-box artificial intelligence models
-- Simplified detection heuristics for academic demonstration
+### Threat Levels
 
-Advanced capabilities such as accurate weapon recognition, facial analysis using trained datasets, secure backend infrastructure, and large-scale deployment are outside the scope of this prototype and are identified as future work.
+- **LOW**
+- **MEDIUM**
+- **HIGH**
+- **CRITICAL**
 
+The system also includes:
 
-## 6. Future Scope
-The system can be extended in future work to include:
-- Deep learning-based object and behavior recognition
-- Robust facial and mask analysis
-- Secure databases for event storage and auditing
-- Dedicated graphical operator dashboards
-- Multi-camera and distributed system support
-- Edge or cloud-based processing architectures
-- Integration with authorized emergency response systems
+- Real-time monitoring dashboard
+- Event logging
+- Audio alerts
+- Optional Telegram notifications
+- Visual threat overlays
 
+---
 
+## 🚀 Features
 
-## 7. Technologies Used
-- Python
-- OpenCV
-- NumPy
-- Modular software design principles
-- Rule-based risk scoring logic
+- 🎥 **Real-time camera feed monitoring**
+- 🏃 **Motion detection**
+- 📦 **Suspicious object detection**
+- 🙌 **Hands-up gesture detection using YOLOv8 pose estimation**
+- 😷 **Prototype face mask detection**
+- 😠 **Prototype danger emotion analysis**
+- 📊 **Rule-based weighted threat scoring**
+- 🚨 **Multi-level alert classification**
+- 🔊 **Local audio alert system**
+- 📁 **Automatic event logging**
+- 📲 **Optional Telegram alert integration**
+- 🧩 **Modular architecture for future expansion**
+- 🖥️ **Live threat monitoring dashboard**
 
+---
 
-## 8. Project Structure
+## 🧠 Threat Scoring Logic
 
+The system generates a cumulative threat score using weighted visual indicators.
+
+| Indicator | Score |
+|----------|------:|
+| Motion detected | +10 |
+| Suspicious object detected | +20 |
+| Mask detected | +20 |
+| Dangerous emotion detected | +30 |
+| Hands-up gesture detected | +70 |
+
+### Alert Classification
+
+- **LOW** → score < 30
+- **MEDIUM** → score ≥ 30
+- **HIGH** → score ≥ 60
+- **CRITICAL** → score ≥ 80
+
+> Note: Final threat scores are capped at **100**.
+
+---
+
+## 🏗️ Project Structure
+
+```text
 ITSSS/
 ├── main.py
 ├── requirements.txt
+├── README.md
+│
 ├── camera/
+│   ├── __init__.py
+│   └── video_stream.py
+│
 ├── detection/
+│   ├── __init__.py
+│   ├── motion_detector.py
+│   ├── object_detector.py
+│   ├── mask_detector.py
+│   ├── gesture_detector.py
+│   └── emotion_detector.py
+│
 ├── scoring/
+│   ├── __init__.py
+│   └── threat_scorer.py
+│
 ├── alert/
+│   ├── __init__.py
+│   ├── alert_manager.py
+│   └── notifier.py
+│
 ├── ui/
-└── logs/
+│   └── operator_panel.py
+│
+├── logs/
+└── assets/
 
+▶️ Run Project
+python main.py 
 
+📚 Applications
+Smart surveillance systems
+Campus security monitoring
+Office monitoring
+AI-based threat analysis research
+Public safety research prototypes
 
-## 9. Security and Ethical Considerations
-- Sensitive credentials such as API tokens and chat identifiers are excluded from the repository.
-- The system does not perform autonomous enforcement actions.
-- The project is intended strictly for academic and research use.
+⚠️ Limitations
+Prototype-level emotion detection
+Prototype-level mask detection
+Rule-based scoring may generate false positives
+Performance depends on camera quality and lighting conditions
 
+👨‍💻 Author
 
-
-## 10. Academic Context
-This project was developed as part of an academic curriculum requirement. It demonstrates:
-- Application of computer vision concepts
-- Modular software development
-- Iterative debugging and refinement
-- Practical system design thinking
-
-
-## 11. Conclusion
-The Intelligent Threat Scoring Surveillance System represents a foundational prototype that highlights the feasibility of risk-based surveillance approaches. While the implementation is limited in scope, the underlying concept and architecture provide a strong basis for future research and real-world system development.
+Harsh Punia

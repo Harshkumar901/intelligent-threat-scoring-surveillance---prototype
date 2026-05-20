@@ -1,4 +1,5 @@
 import requests
+import threading
 
 class TelegramNotifier:
     def __init__(self, bot_token, chat_id):
@@ -11,4 +12,11 @@ class TelegramNotifier:
             "chat_id": self.chat_id,
             "text": message
         }
-        requests.post(url, data=data)
+        
+        def _send():
+            try:
+                requests.post(url, data=data, timeout=5)
+            except Exception as e:
+                print(f"Telegram alert failed: {e}")
+                
+        threading.Thread(target=_send, daemon=True).start()

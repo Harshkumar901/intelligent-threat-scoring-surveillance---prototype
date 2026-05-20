@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITSSS - Intelligent Surveillance</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Top Bar -->
+        <header class="top-bar glass-panel">
+            <div class="cam-info">
+                <span class="cam-id">CAM-01</span>
+                <span class="divider">|</span>
+                <span class="status live">LIVE</span>
+            </div>
+            <div class="project-title">ITSSS - SOC SYSTEM</div>
+            <div class="time-record">
+                <span id="current-time">00:00:00</span>
+                <span class="rec-indicator"><span class="dot"></span> REC</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Camera Feed -->
+            <section class="camera-feed glass-panel">
+                <div class="feed-container">
+                    <!-- Corner Trackers -->
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+                    
+                    <!-- Overlays -->
+                    <div class="scanline"></div>
+                    <div class="motion-scan"></div>
+                    
+                    <!-- Bounding Boxes Example -->
+                    <div class="bounding-box person-box" style="top: 15%; left: 25%; width: 28%; height: 75%;">
+                        <div class="bb-label">PERSON <span class="confidence">98%</span></div>
+                        <div class="crosshair"></div>
+                    </div>
+
+                    <div class="bounding-box object-box" style="top: 45%; left: 60%; width: 15%; height: 25%;">
+                        <div class="bb-label">BACKPACK <span class="confidence">85%</span></div>
+                    </div>
+                    
+                    <!-- Feed Info -->
+                    <div class="feed-info bottom-left">
+                        RES: <span class="text-primary">1920x1080</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Log -->
+            <aside class="activity-sidebar glass-panel">
+                <div class="panel-header">
+                    <span>ACTIVITY LOG</span>
+                    <span class="header-line"></span>
+                </div>
+                <div class="log-container" id="log-container">
+                    <!-- Logs populated by JS -->
+                </div>
+            </aside>
+        </main>
+
+        <!-- Bottom HUD -->
+        <footer class="bottom-hud">
+            <!-- Left: Threat Info -->
+            <div class="hud-panel threat-panel glass-panel">
+                <div class="threat-score">
+                    <span class="label">THREAT SCORE</span>
+                    <span class="value text-warning" id="threat-score-value">42.8</span>
+                </div>
+                <div class="threat-level warning-state">
+                    <span class="label">LEVEL</span>
+                    <span class="value" id="threat-level-value">WARNING</span>
+                </div>
+            </div>
+
+            <!-- Center: Analytics -->
+            <div class="hud-panel center-panel glass-panel">
+                <div class="stat-box">
+                    <div class="stat-label">MOTION</div>
+                    <div class="stat-bar"><div class="fill motion-fill" style="width: 65%;"></div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">OBJECT</div>
+                    <div class="stat-bar"><div class="fill object-fill" style="width: 40%;"></div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">MOOD</div>
+                    <div class="stat-value text-motion">NEUTRAL</div>
+                </div>
+            </div>
+
+            <!-- Right: Detections -->
+            <div class="hud-panel right-panel glass-panel">
+                <div class="status-indicator active">
+                    <span class="indicator-box"></span>
+                    <span class="label">HANDS UP</span>
+                </div>
+                <div class="status-indicator inactive">
+                    <span class="indicator-box"></span>
+                    <span class="label">MASK</span>
+                </div>
+                <div class="status-indicator alert">
+                    <span class="indicator-box"></span>
+                    <span class="label text-danger">WEAPON DETECTED</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
