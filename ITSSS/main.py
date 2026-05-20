@@ -6,8 +6,33 @@ import cv2
 import numpy as np
 import winsound
 import csv
+import logging
 from PIL import Image, ImageDraw, ImageFont
 from ultralytics import YOLO
+
+# =====================================================================
+# HARDENED OWNERSHIP BRANDING CONSTANTS
+# =====================================================================
+SYSTEM_SIGNATURE = "ITSSS_ORIGINAL_BUILD_BY_HARSH_PUNIA"
+BUILD_AUTHOR = "Harsh Punia"
+BUILD_SYSTEM = "ITSSS"
+
+# Initialize logging with authorship signatures
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(message)s',
+    handlers=[
+        logging.FileHandler("logs/system.log", mode='a', encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
+
+logging.info("=" * 60)
+logging.info(f"SYSTEM SIGNATURE : {SYSTEM_SIGNATURE}")
+logging.info(f"BUILD AUTHOR     : {BUILD_AUTHOR}")
+logging.info(f"BUILD SYSTEM     : {BUILD_SYSTEM}")
+logging.info(f"INITIALIZATION TIME : {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+logging.info("=" * 60)
 
 # Attempt to load premium fonts for a modern look
 try:
@@ -37,7 +62,69 @@ csv_file = "alerts/alert_log.csv"
 if not os.path.exists(csv_file):
     with open(csv_file, mode='w', newline='') as f:
         writer = csv.writer(f)
+        # Inject hardened branding into CSV header
+        writer.writerow([f"# SYSTEM_SIGNATURE: {SYSTEM_SIGNATURE} | Author: {BUILD_AUTHOR}"])
         writer.writerow(["Timestamp", "Threat Score", "Threat Level", "Motion", "Hands Up", "Mask", "Weapon", "Screenshot"])
+
+def draw_tactical_watermark(frame):
+    """
+    Draws a semi-transparent dark tactical HUD watermark box directly onto the live camera feed.
+    Uses cv2.addWeighted for high-fidelity professional alpha-blending transparency.
+    """
+    h, w, _ = frame.shape
+    
+    # HUD box dimensions (accommodates "ITSSS | Developed by Harsh Punia" perfectly)
+    wm_w = 265
+    wm_h = 32
+    margin = 15
+    
+    # Coordinates for top-right corner of the video frame
+    x1 = w - wm_w - margin
+    y1 = margin
+    x2 = w - margin
+    y2 = margin + wm_h
+    
+    if x1 < 0 or y1 < 0 or x2 > w or y2 > h:
+        return frame
+        
+    # Step 1: Extract ROI (Region of Interest)
+    roi = frame[y1:y2, x1:x2]
+    
+    # Step 2: Create a dark overlay layer
+    overlay = roi.copy()
+    overlay[:] = (12, 12, 12) # Dark tactical gray background
+    
+    # Step 3: Blend ROI with dark overlay (35% opacity background box)
+    opacity = 0.35
+    blended_roi = cv2.addWeighted(overlay, opacity, roi, 1.0 - opacity, 0)
+    frame[y1:y2, x1:x2] = blended_roi
+    
+    # Step 4: Draw a thin neon cyan border (Cyan in BGR is (255, 255, 0))
+    cyan_color = (255, 255, 0)
+    cv2.rectangle(frame, (x1, y1), (x2, y2), cyan_color, 1)
+    
+    # Add subtle tactical Corner Ticks for a modern SOC look
+    t_len = 4
+    cv2.line(frame, (x1, y1), (x1 + t_len, y1), cyan_color, 2)
+    cv2.line(frame, (x1, y1), (x1, y1 + t_len), cyan_color, 2)
+    cv2.line(frame, (x2, y2), (x2 - t_len, y2), cyan_color, 2)
+    cv2.line(frame, (x2, y2), (x2, y2 - t_len), cyan_color, 2)
+    cv2.line(frame, (x1, y2), (x1 + t_len, y2), cyan_color, 2)
+    cv2.line(frame, (x1, y2), (x1, y2 - t_len), cyan_color, 2)
+    cv2.line(frame, (x2, y1), (x2 - t_len, y1), cyan_color, 2)
+    cv2.line(frame, (x2, y1), (x2, y1 + t_len), cyan_color, 2)
+    
+    # Step 5: Draw branding text inside
+    text = "ITSSS | Developed by Harsh Punia"
+    text_color = (220, 220, 220) # Clean white/gray
+    cv2.putText(frame, text, (x1 + 10, y1 + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.38, text_color, 1, cv2.LINE_AA)
+    
+    # Small cyan active heartbeat dot in corner (pulsing indicator)
+    global frame_count
+    dot_color = cyan_color if (frame_count // 15) % 2 == 0 else (60, 60, 60)
+    cv2.circle(frame, (x2 - 12, y1 + 16), 3, dot_color, -1)
+    
+    return frame
 
 vs = VideoStream()
 motion_detector = MotionDetector()
@@ -77,6 +164,15 @@ def add_log(msg, level="NORMAL"):
     activity_logs.insert(0, (ts, msg, level))
     if len(activity_logs) > 15:
         activity_logs.pop()
+    
+    # Log to internal system log file for auditability and ownership proof
+    log_msg = f"{msg} (Level: {level}) [Signature: {SYSTEM_SIGNATURE}]"
+    if level == "DANGER":
+        logging.warning(log_msg)
+    elif level == "WARNING":
+        logging.warning(log_msg)
+    else:
+        logging.info(log_msg)
 
 # Initial mock system logs
 add_log("SYSTEM OPTIMAL", "NORMAL")
@@ -159,6 +255,9 @@ while True:
         frame = cv2.cvtColor(limg, cv2.COLOR_LAB2BGR)
         kernel = np.array([[-1,-1,-1], [-1,9,-1], [-1,-1,-1]])
         frame = cv2.filter2D(frame, -1, kernel)
+
+    # Apply tactical watermark directly onto live camera feed
+    frame = draw_tactical_watermark(frame)
 
     # 1. Native Detections
     motion = motion_detector.detect(frame)

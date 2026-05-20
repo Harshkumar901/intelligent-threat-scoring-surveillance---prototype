@@ -5,6 +5,31 @@ A modular, real-time AI-assisted surveillance prototype built using **Python**, 
 > ⚠️ **Important Academic Disclaimer:**  
 > This project is developed strictly for **educational and research purposes**.  
 > It is a **prototype system** and is **not intended for production deployment**, autonomous law enforcement, or real-world safety-critical operations.
+---
+
+## 📥 Download YOLOv8 Model Weights
+
+This project requires YOLOv8 model weights to run correctly.
+
+Download the following model files manually from the official Ultralytics YOLOv8 release:
+
+- `yolov8n.pt`
+- `yolov8n-pose.pt`
+
+After downloading, place both files inside the project root directory:
+
+```text
+ITSSS/
+├── yolov8n.pt
+├── yolov8n-pose.pt
+├── main.py
+```
+
+### Official Download Source
+
+https://github.com/ultralytics/ultralytics
+
+---
 
 ---
 
